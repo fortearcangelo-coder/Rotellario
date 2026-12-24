@@ -65,7 +65,6 @@ body {
   touch-action: manipulation;
 }
 
-/* ── HEADER — nascosto allo scroll ──────────────────────────────────────── */
 header {
   background: var(--sap);
   overflow: hidden;
@@ -128,7 +127,6 @@ header::after {
   to   { filter: drop-shadow(0 0 14px rgba(224,176,26,0.9)); }
 }
 
-/* ── ORNAMENT BAR ── */
 .ornament-bar {
   background: var(--sap); padding: 0.35rem 0; text-align: center;
   position: relative; border-bottom: 1px solid var(--border);
@@ -147,7 +145,6 @@ header::after {
   position: relative; z-index: 1;
 }
 
-/* ── CONTROLS ── */
 .controls {
   padding: 0.8rem 1.1rem 0.65rem;
   background: var(--bg2); border-bottom: 1px solid var(--border);
@@ -185,7 +182,6 @@ select { min-width: 106px; }
 .view-toggle button:first-child { border-radius: 7px 0 0 7px; border-right: none; }
 .view-toggle button:last-child  { border-radius: 0 7px 7px 0; }
 
-/* ── BUTTONS ── */
 .btn {
   border-radius: 7px; cursor: pointer; font-family: 'Outfit', sans-serif;
   border: 1px solid; padding: 0.44rem 0.88rem; font-size: 0.82rem;
@@ -210,10 +206,8 @@ select { min-width: 106px; }
   letter-spacing: 0.06em; padding: 0.28rem 1.2rem; background: var(--bg2);
 }
 
-/* ── MAIN ── */
 main { padding: 1rem 1.1rem 3rem; max-width: 900px; margin: 0 auto; }
 
-/* ── FORM BOX ── */
 .form-box {
   background: var(--surface); border: 1px solid var(--gold2);
   border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.2rem;
@@ -237,7 +231,6 @@ main { padding: 1rem 1.1rem 3rem; max-width: 900px; margin: 0 auto; }
 }
 .form-btns { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 
-/* ── WORD LIST ── */
 .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 0.42rem; }
 .alpha-section { margin-bottom: 1.5rem; }
 .alpha-letter {
@@ -256,7 +249,6 @@ main { padding: 1rem 1.1rem 3rem; max-width: 900px; margin: 0 auto; }
 }
 .alpha-words { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
-/* ── WORD CARD ── */
 .word-card {
   padding: 0.52rem 0.75rem; background: var(--surface);
   border: 1px solid var(--border); border-radius: 8px;
@@ -275,7 +267,6 @@ main { padding: 1rem 1.1rem 3rem; max-width: 900px; margin: 0 auto; }
   letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; font-weight: 500;
 }
 
-/* ── INLINE DEFINITION PANEL ── */
 .inline-def {
   margin-top: 0.3rem;
   border-radius: 0 0 8px 8px;
@@ -316,7 +307,6 @@ main { padding: 1rem 1.1rem 3rem; max-width: 900px; margin: 0 auto; }
 
 .empty { text-align: center; color: var(--muted2); padding: 3rem 1rem; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
 
-/* ── FOOTER ── */
 footer {
   padding: 1.3rem; text-align: center;
   font-family: 'Outfit', sans-serif; font-size: 0.6rem; color: var(--muted2);
@@ -328,7 +318,6 @@ footer::before { content: '◆ ◇ ◆'; display: block; color: var(--gold); fon
 /* gold corner */
 .gold-corner { position: fixed; bottom: 0; right: 0; width: 90px; height: 90px; pointer-events: none; }
 
-/* ── PASSWORD MODAL ── */
 .pw-overlay {
   position: fixed; inset: 0; z-index: 100;
   background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
@@ -360,7 +349,6 @@ footer::before { content: '◆ ◇ ◆'; display: block; color: var(--gold); fon
 .pw-modal-btns { display: flex; gap: 0.5rem; }
 .pw-hint { font-size: 0.7rem; color: var(--muted2); margin-top: 0.7rem; font-style: italic; }
 
-/* ── AUTH BADGE ── */
 .auth-badge {
   display: flex; align-items: center; gap: 0.35rem;
   font-family: 'Outfit', sans-serif; font-size: 0.72rem;
@@ -460,9 +448,6 @@ const STORAGE_KEY = "rotellario_v4";
 const FS_KEY = "rotellario_fs";
 const AUTH_KEY = "rotellario_auth";
 
-// ── PASSWORD ─────────────────────────────────────────────────────────────────
-// Hash SHA-256 della password. Quella di default è "rotellese"
-// Per cambiarla vai su: https://emn178.github.io/online-tools/sha256.html
 const PW_HASH = "54ccdf2882d05c45ef6b494297ef0f0e90752bd0f567cdd4617f97a5b26c5ac8";
 
 let isEditor = false;
@@ -527,7 +512,6 @@ function updateAuthBadge() {
 
 if (sessionStorage.getItem(AUTH_KEY) === "1") { isEditor = true; }
 
-// ── GIST CONFIG ──────────────────────────────────────────────────────────────
 const GIST_ID = "fc8b66d5137bb0ef5187b555a65181ad";
 const GIST_FILE = "rotellario.json";
 const GIST_TOKEN_KEY = "rotellario_gist_token";
@@ -628,7 +612,6 @@ function showToast(msg) {
 }
 
 
-// ── FONT SIZE ────────────────────────────────────────────────────────────────
 let fontSize = parseFloat(localStorage.getItem(FS_KEY) || "16");
 function applyFontSize() {
   document.documentElement.style.setProperty('--fs', fontSize + 'px');
@@ -640,7 +623,6 @@ function changeFontSize(delta) {
 }
 applyFontSize();
 
-// ── HEADER HIDE ON SCROLL ───────────────────────────────────────────────────
 let lastScroll = 0;
 const header = document.getElementById('mainHeader');
 window.addEventListener('scroll', () => {
@@ -653,7 +635,6 @@ window.addEventListener('scroll', () => {
   lastScroll = cur;
 }, { passive: true });
 
-// ── DATA ─────────────────────────────────────────────────────────────────────
 const defaultWords = [
   {id:1,word:"amebiformi",cat:"aggettivo",def:""},
   {id:2,word:"asfaltante",cat:"aggettivo",def:""},
@@ -824,7 +805,6 @@ function render(){
   renderList(f);
 }
 
-// ── INLINE PANEL ─────────────────────────────────────────────────────────────
 function inlinePanel(w){
   const c=cc(w.cat);
   return `<div class="inline-def" style="background:${c.bg};border-color:${c.border}">
@@ -886,7 +866,6 @@ function cardHTML(w,compact,sel,c){
   </div>`;
 }
 
-// ── ADD ───────────────────────────────────────────────────────────────────────
 function openAdd(){
   if(!isEditor){openPwModal();return;}
   document.getElementById("addForm").style.display="block";
@@ -909,7 +888,6 @@ function confirmAdd(){
 }
 function closeAdd(){document.getElementById("addForm").style.display="none";document.getElementById("addForm").innerHTML="";}
 
-// ── EDIT ──────────────────────────────────────────────────────────────────────
 function openEdit(id){
   if(!isEditor){openPwModal();return;}
   const w=words.find(x=>x.id===id);if(!w)return;
@@ -942,7 +920,6 @@ function confirmEdit(id){
   save();render();
 }
 
-// ── ACTIONS ───────────────────────────────────────────────────────────────────
 function selectWord(id){
   selectedId=selectedId===id?null:id;
   render();
